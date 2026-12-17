@@ -1,0 +1,1622 @@
+/* ============================================================
+   Player vs Computer 2D Car Racing Game - Stylesheet
+   A professional arcade-style UI with neon glow effects,
+   CSS-drawn cars, and smooth animations.
+   ============================================================ */
+
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+/* ============================================================
+   1. RESET & BASE STYLES
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* No scrollbars during gameplay */
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* ============================================================
+   2. START SCREEN
+   ============================================================ */
+#startScreen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #111318 0%, #0a0a0a 70%);
+    z-index: 1000;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* --- Game Title with neon glow --- */
+.game-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #fff;
+    text-shadow:
+        0 0 7px #0ff,
+        0 0 15px #0ff,
+        0 0 30px #0ff,
+        0 0 50px #00c8ff,
+        0 0 80px #00c8ff;
+    margin-bottom: 8px;
+    text-align: center;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.game-subtitle {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: #39ff14;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14;
+}
+
+/* --- Instructions Panel --- */
+.instructions-panel {
+    background: rgba(20, 20, 30, 0.85);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 24px 32px;
+    max-width: 480px;
+    width: 90%;
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.instructions-panel h3 {
+    font-size: 1rem;
+    color: #0ff;
+    margin-bottom: 14px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.controls-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.controls-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: #ccc;
+}
+
+/* --- Key-cap styled icons --- */
+.key-cap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 32px;
+    padding: 2px 8px;
+    background: linear-gradient(180deg, #3a3a4a, #22222e);
+    border: 1px solid #555;
+    border-bottom: 3px solid #444;
+    border-radius: 6px;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    white-space: nowrap;
+}
+
+/* --- Difficulty Selector --- */
+.difficulty-selector {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.difficulty-selector h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.difficulty-options {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Custom radio buttons for difficulty */
+.difficulty-options input[type="radio"] {
+    display: none;
+}
+
+.difficulty-options label {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: 2px solid #333;
+    background: rgba(30, 30, 40, 0.8);
+    color: #888;
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+}
+
+.difficulty-options label:hover {
+    border-color: #0ff;
+    color: #ccc;
+}
+
+/* Easy */
+.difficulty-options input[value="easy"]:checked + label {
+    border-color: #39ff14;
+    color: #39ff14;
+    background: rgba(57, 255, 20, 0.1);
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.3);
+}
+
+/* Medium */
+.difficulty-options input[value="medium"]:checked + label {
+    border-color: #ffaa00;
+    color: #ffaa00;
+    background: rgba(255, 170, 0, 0.1);
+    box-shadow: 0 0 12px rgba(255, 170, 0, 0.3);
+}
+
+/* Hard */
+.difficulty-options input[value="hard"]:checked + label {
+    border-color: #ff3333;
+    color: #ff3333;
+    background: rgba(255, 51, 51, 0.1);
+    box-shadow: 0 0 12px rgba(255, 51, 51, 0.3);
+}
+
+/* --- START Button --- */
+.start-btn {
+    padding: 16px 60px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, #00c853, #00e5ff);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow:
+        0 0 15px rgba(0, 200, 83, 0.4),
+        0 0 30px rgba(0, 200, 83, 0.2);
+    transition: all 0.3s ease;
+    animation: pulse 1.8s ease-in-out infinite;
+    margin-bottom: 24px;
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 0 25px rgba(0, 200, 83, 0.6),
+        0 0 50px rgba(0, 229, 255, 0.4),
+        0 0 80px rgba(0, 200, 83, 0.2);
+}
+
+.start-btn:active {
+    transform: scale(0.97);
+}
+
+/* --- Student / Info Section --- */
+.student-info {
+    text-align: center;
+    color: #555;
+    font-size: 0.75rem;
+    margin-top: 10px;
+}
+
+.student-info span {
+    color: #777;
+}
+
+/* ============================================================
+   3. GAME HUD / SCOREBOARD
+   ============================================================ */
+#gameHud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    background: rgba(10, 10, 15, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.hud-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    color: #666;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hud-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Neon-colored values */
+.hud-value.player-score {
+    color: #0ff;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+.hud-value.computer-score {
+    color: #ff4444;
+    text-shadow: 0 0 8px rgba(255, 68, 68, 0.5);
+}
+
+.hud-value.timer {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.hud-value.speed {
+    color: #39ff14;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+}
+
+.hud-value.high-score {
+    color: #ffaa00;
+    text-shadow: 0 0 8px rgba(255, 170, 0, 0.5);
+}
+
+/* --- Difficulty Label Badge --- */
+.difficulty-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.difficulty-badge.easy {
+    color: #39ff14;
+    border: 1px solid #39ff14;
+    background: rgba(57, 255, 20, 0.08);
+}
+
+.difficulty-badge.medium {
+    color: #ffaa00;
+    border: 1px solid #ffaa00;
+    background: rgba(255, 170, 0, 0.08);
+}
+
+.difficulty-badge.hard {
+    color: #ff3333;
+    border: 1px solid #ff3333;
+    background: rgba(255, 51, 51, 0.08);
+}
+
+/* --- Race Progress Bar --- */
+#raceProgressBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    z-index: 510;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#raceProgressFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0ff, #39ff14, #ffaa00);
+    border-radius: 0 2px 2px 0;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+
+/* ============================================================
+   4. RACING TRACK
+   ============================================================ */
+
+/* Game screen layout */
+#gameScreen {
+    position: fixed;
+    inset: 0;
+    background-color: #0a0a0a;
+    z-index: 100;
+}
+
+#gameContainer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    height: 100vh;
+    padding-top: 60px; /* Space for HUD */
+    overflow: hidden;
+}
+
+#raceTrack {
+    position: relative;
+    width: 500px;
+    height: calc(100vh - 60px);
+    overflow: hidden;
+    /* Green grass/shoulders on sides via box-shadow */
+    box-shadow:
+        -60px 0 0 0 #2d5a1e,
+        60px 0 0 0 #2d5a1e,
+        -120px 0 0 0 #245017,
+        120px 0 0 0 #245017;
+}
+
+/* Road surface */
+.road {
+    position: absolute;
+    inset: 0;
+    background-color: #333;
+    /* Subtle asphalt texture */
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(255,255,255,0.01) 2px,
+            rgba(255,255,255,0.01) 4px
+        );
+}
+
+/* Road edge lines (left & right solid lines) */
+.road::before,
+.road::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    z-index: 2;
+}
+
+.road::before {
+    left: 0;
+    background: #f5f520; /* Yellow left edge */
+    box-shadow: 0 0 6px rgba(245, 245, 32, 0.4);
+}
+
+.road::after {
+    right: 0;
+    background: #fff; /* White right edge */
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+/* --- Lane Markings (dashed center lines) --- */
+.lane-marking {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    z-index: 1;
+    background: repeating-linear-gradient(
+        to bottom,
+        #fff 0px,
+        #fff 30px,
+        transparent 30px,
+        transparent 60px
+    );
+    opacity: 0.6;
+    animation: roadMove 0.6s linear infinite;
+}
+
+/* 3 lanes => 2 dividers at ~33% and ~66% */
+.lane-marking:nth-child(1) {
+    left: 33.33%;
+    transform: translateX(-50%);
+}
+
+.lane-marking:nth-child(2) {
+    left: 66.66%;
+    transform: translateX(-50%);
+}
+
+/* ============================================================
+   5. CARS (CSS-Drawn, No Images)
+   ============================================================ */
+.car {
+    position: absolute;
+    width: 40px;
+    height: 80px;
+    z-index: 10;
+    transition: left 0.15s ease;
+}
+
+/* --- Player Car: Blue/Cyan --- */
+.player-car {
+    z-index: 15;
+}
+
+.player-car .car-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #0077cc, #005fa3);
+    border-radius: 10px 10px 4px 4px;
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.6),
+        inset 0 2px 4px rgba(255,255,255,0.15);
+    overflow: hidden;
+}
+
+/* Windshield */
+.player-car .car-body::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 5px;
+    right: 5px;
+    height: 16px;
+    background: linear-gradient(180deg, rgba(100,200,255,0.5), rgba(50,150,220,0.3));
+    border-radius: 4px 4px 2px 2px;
+    border: 1px solid rgba(100,200,255,0.3);
+}
+
+/* Roof detail */
+.player-car .car-body::after {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 8px;
+    right: 8px;
+    height: 20px;
+    background: rgba(0, 100, 180, 0.6);
+    border-radius: 3px;
+}
+
+/* Side mirrors (pseudo-elements on .car wrapper) */
+.player-car::before,
+.player-car::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    width: 6px;
+    height: 8px;
+    background: #005fa3;
+    border-radius: 2px;
+    z-index: 11;
+}
+
+.player-car::before {
+    left: -5px;
+}
+
+.player-car::after {
+    right: -5px;
+}
+
+/* Rear lights container */
+.player-car .rear-lights {
+    position: absolute;
+    bottom: 3px;
+    left: 4px;
+    right: 4px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 12;
+}
+
+.player-car .rear-lights span {
+    display: block;
+    width: 8px;
+    height: 5px;
+    background: #ff2222;
+    border-radius: 1px;
+    box-shadow: 0 0 6px #ff2222;
+}
+
+/* --- Computer Car: Red/Orange --- */
+.computer-car {
+    z-index: 14;
+}
+
+.computer-car .car-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #cc2200, #a31b00);
+    border-radius: 10px 10px 4px 4px;
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.6),
+        inset 0 2px 4px rgba(255,255,255,0.15);
+    overflow: hidden;
+}
+
+/* Windshield */
+.computer-car .car-body::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 5px;
+    right: 5px;
+    height: 16px;
+    background: linear-gradient(180deg, rgba(255,180,100,0.5), rgba(220,120,50,0.3));
+    border-radius: 4px 4px 2px 2px;
+    border: 1px solid rgba(255,180,100,0.3);
+}
+
+/* Roof detail */
+.computer-car .car-body::after {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 8px;
+    right: 8px;
+    height: 20px;
+    background: rgba(180, 30, 0, 0.6);
+    border-radius: 3px;
+}
+
+/* Side mirrors */
+.computer-car::before,
+.computer-car::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    width: 6px;
+    height: 8px;
+    background: #a31b00;
+    border-radius: 2px;
+    z-index: 11;
+}
+
+.computer-car::before {
+    left: -5px;
+}
+
+.computer-car::after {
+    right: -5px;
+}
+
+/* Rear lights */
+.computer-car .rear-lights {
+    position: absolute;
+    bottom: 3px;
+    left: 4px;
+    right: 4px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 12;
+}
+
+.computer-car .rear-lights span {
+    display: block;
+    width: 8px;
+    height: 5px;
+    background: #ffaa00;
+    border-radius: 1px;
+    box-shadow: 0 0 6px #ffaa00;
+}
+
+/* ============================================================
+   6. OBSTACLE CARS
+   ============================================================ */
+.obstacle {
+    position: absolute;
+    width: 40px;
+    height: 80px;
+    z-index: 8;
+    transition: top 0.05s linear;
+}
+
+.obstacle .car-body {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px 8px 4px 4px;
+    box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.5),
+        inset 0 2px 3px rgba(255,255,255,0.1);
+    overflow: hidden;
+}
+
+/* Obstacle windshield */
+.obstacle .car-body::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 5px;
+    right: 5px;
+    height: 14px;
+    background: rgba(200, 200, 200, 0.25);
+    border-radius: 3px 3px 2px 2px;
+    border: 1px solid rgba(200,200,200,0.15);
+}
+
+/* Obstacle roof */
+.obstacle .car-body::after {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 8px;
+    right: 8px;
+    height: 18px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 3px;
+}
+
+/* Side mirrors for obstacles */
+.obstacle::before,
+.obstacle::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    width: 5px;
+    height: 7px;
+    border-radius: 2px;
+    z-index: 9;
+}
+
+.obstacle::before { left: -4px; }
+.obstacle::after  { right: -4px; }
+
+/* --- Obstacle Color Variants --- */
+.obstacle-yellow .car-body {
+    background: linear-gradient(180deg, #e6c619, #c5a816);
+}
+.obstacle-yellow::before,
+.obstacle-yellow::after {
+    background: #c5a816;
+}
+
+.obstacle-grey .car-body {
+    background: linear-gradient(180deg, #777, #555);
+}
+.obstacle-grey::before,
+.obstacle-grey::after {
+    background: #555;
+}
+
+.obstacle-white .car-body {
+    background: linear-gradient(180deg, #e8e8e8, #c0c0c0);
+}
+.obstacle-white::before,
+.obstacle-white::after {
+    background: #c0c0c0;
+}
+
+.obstacle-truck .car-body {
+    background: linear-gradient(180deg, #885522, #6b4418);
+    border-radius: 4px 4px 3px 3px;
+}
+.obstacle-truck::before,
+.obstacle-truck::after {
+    background: #6b4418;
+}
+
+.obstacle-green .car-body {
+    background: linear-gradient(180deg, #2e8b57, #256d46);
+}
+.obstacle-green::before,
+.obstacle-green::after {
+    background: #256d46;
+}
+
+.obstacle-purple .car-body {
+    background: linear-gradient(180deg, #7b2d8b, #5e2268);
+}
+.obstacle-purple::before,
+.obstacle-purple::after {
+    background: #5e2268;
+}
+
+.obstacle-red .car-body {
+    background: linear-gradient(180deg, #cc3333, #992222);
+}
+.obstacle-red::before,
+.obstacle-red::after {
+    background: #992222;
+}
+
+/* ============================================================
+   7. GAME OVER SCREEN
+   ============================================================ */
+#gameOverScreen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.82);
+    z-index: 900;
+    animation: fadeIn 0.4s ease;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+#gameOverScreen.hidden {
+    display: none;
+}
+
+.game-over-panel {
+    background: rgba(18, 18, 28, 0.95);
+    border: 1px solid rgba(0, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 40px 48px;
+    text-align: center;
+    max-width: 440px;
+    width: 90%;
+    animation: countdownPop 0.4s ease;
+}
+
+.result-message {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.result-message.win {
+    color: #39ff14;
+    text-shadow: 0 0 15px rgba(57, 255, 20, 0.6), 0 0 30px rgba(57, 255, 20, 0.3);
+}
+
+.result-message.lose {
+    color: #ff3333;
+    text-shadow: 0 0 15px rgba(255, 51, 51, 0.6), 0 0 30px rgba(255, 51, 51, 0.3);
+}
+
+.result-message.draw {
+    color: #ffaa00;
+    text-shadow: 0 0 15px rgba(255, 170, 0, 0.6), 0 0 30px rgba(255, 170, 0, 0.3);
+}
+
+.final-scores {
+    margin: 20px 0 30px;
+    font-size: 1rem;
+    color: #aaa;
+    line-height: 2;
+}
+
+.final-scores .score-value {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.final-scores .score-value.player {
+    color: #0ff;
+}
+
+.final-scores .score-value.computer {
+    color: #ff4444;
+}
+
+.game-over-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ============================================================
+   8. COUNTDOWN OVERLAY
+   ============================================================ */
+#countdown {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 950;
+}
+
+#countdown.hidden {
+    display: none;
+}
+
+.countdown-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow:
+        0 0 20px #0ff,
+        0 0 40px #0ff,
+        0 0 60px #00c8ff;
+    animation: countdownPop 0.6s ease;
+}
+
+.countdown-number.go {
+    color: #39ff14;
+    text-shadow:
+        0 0 20px #39ff14,
+        0 0 40px #39ff14,
+        0 0 60px #39ff14;
+}
+
+/* ============================================================
+   9. PAUSE OVERLAY
+   ============================================================ */
+#pauseOverlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 800;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: fadeIn 0.25s ease;
+}
+
+#pauseOverlay.hidden {
+    display: none;
+}
+
+.pause-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #ffaa00;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    text-shadow:
+        0 0 15px rgba(255, 170, 0, 0.6),
+        0 0 30px rgba(255, 170, 0, 0.4),
+        0 0 50px rgba(255, 170, 0, 0.2);
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+.pause-hint {
+    position: absolute;
+    bottom: 25%;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: #888;
+    letter-spacing: 3px;
+}
+
+/* ============================================================
+   10. BUTTON STYLES (Global)
+   ============================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 32px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Play Again - green gradient */
+.btn-play-again {
+    background: linear-gradient(135deg, #00c853, #00e5ff);
+    box-shadow: 0 0 12px rgba(0, 200, 83, 0.3);
+}
+
+.btn-play-again:hover {
+    box-shadow: 0 0 20px rgba(0, 200, 83, 0.5), 0 0 40px rgba(0, 229, 255, 0.3);
+    transform: scale(1.03);
+}
+
+/* Back to Menu - subtle grey */
+.btn-menu {
+    background: linear-gradient(135deg, #444, #555);
+    box-shadow: 0 0 8px rgba(80, 80, 80, 0.3);
+}
+
+.btn-menu:hover {
+    background: linear-gradient(135deg, #555, #666);
+    box-shadow: 0 0 15px rgba(100, 100, 100, 0.4);
+    transform: scale(1.03);
+}
+
+/* Pause button - amber/yellow */
+.btn-pause {
+    background: linear-gradient(135deg, #f9a825, #ff8f00);
+    box-shadow: 0 0 10px rgba(249, 168, 37, 0.3);
+    padding: 8px 20px;
+    font-size: 0.75rem;
+}
+
+.btn-pause:hover {
+    box-shadow: 0 0 18px rgba(249, 168, 37, 0.5);
+    transform: scale(1.03);
+}
+
+/* Restart button - blue gradient */
+.btn-restart {
+    background: linear-gradient(135deg, #1565c0, #42a5f5);
+    box-shadow: 0 0 10px rgba(21, 101, 192, 0.3);
+}
+
+.btn-restart:hover {
+    box-shadow: 0 0 18px rgba(21, 101, 192, 0.5), 0 0 30px rgba(66, 165, 245, 0.3);
+    transform: scale(1.03);
+}
+
+/* Reset / generic grey */
+.btn-reset {
+    background: linear-gradient(135deg, #616161, #757575);
+    box-shadow: 0 0 8px rgba(97, 97, 97, 0.3);
+}
+
+.btn-reset:hover {
+    background: linear-gradient(135deg, #757575, #888);
+    box-shadow: 0 0 14px rgba(97, 97, 97, 0.4);
+    transform: scale(1.03);
+}
+
+/* ============================================================
+   11. HUD INLINE BUTTONS
+   ============================================================ */
+.hud-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* ============================================================
+   12. COLLISION EFFECTS
+   ============================================================ */
+.car.collided {
+    animation: carBounce 0.3s ease;
+}
+
+.explosion {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffaa00, #ff4400, transparent 70%);
+    opacity: 0;
+    z-index: 20;
+    pointer-events: none;
+    animation: explode 0.4s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0.3); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ============================================================
+   13. KEYFRAME ANIMATIONS
+   ============================================================ */
+
+/* Pulse animation for the start button */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow:
+            0 0 15px rgba(0, 200, 83, 0.4),
+            0 0 30px rgba(0, 200, 83, 0.2);
+    }
+    50% {
+        box-shadow:
+            0 0 25px rgba(0, 200, 83, 0.6),
+            0 0 50px rgba(0, 229, 255, 0.4),
+            0 0 70px rgba(0, 200, 83, 0.15);
+    }
+}
+
+/* Road/lane markings scrolling downward */
+@keyframes roadMove {
+    0% {
+        background-position-y: 0;
+    }
+    100% {
+        background-position-y: 60px; /* Matches the repeating gradient period */
+    }
+}
+
+/* Fade-in for overlays */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Countdown number pop / scale animation */
+@keyframes countdownPop {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Car bounce on collision */
+@keyframes carBounce {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(-6px) rotate(-2deg); }
+    40%  { transform: translateX(5px) rotate(2deg); }
+    60%  { transform: translateX(-3px) rotate(-1deg); }
+    80%  { transform: translateX(2px) rotate(0.5deg); }
+    100% { transform: translateX(0) rotate(0); }
+}
+
+/* Neon glow pulsing for text */
+@keyframes glow {
+    0% {
+        text-shadow:
+            0 0 7px #0ff,
+            0 0 15px #0ff,
+            0 0 30px #0ff,
+            0 0 50px #00c8ff;
+    }
+    100% {
+        text-shadow:
+            0 0 10px #0ff,
+            0 0 25px #0ff,
+            0 0 50px #0ff,
+            0 0 80px #00c8ff,
+            0 0 100px #00c8ff;
+    }
+}
+
+/* ============================================================
+   14. UTILITY / MISC
+   ============================================================ */
+
+/* Hidden helper class */
+.hidden {
+    display: none !important;
+}
+
+/* Crashed car effect */
+.car.crashed {
+    animation: carBounce 0.4s ease;
+    filter: brightness(1.8) saturate(0.3);
+}
+
+/* Computer flash on hit */
+.car.flash {
+    filter: brightness(2) saturate(0.5);
+}
+
+/* Game Over Title */
+.game-over-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    color: #aaa;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* Winner Announcement */
+.winner-announcement {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    margin-top: 6px;
+    letter-spacing: 2px;
+}
+
+/* Progress Bar Container */
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    z-index: 510;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0ff, #39ff14, #ffaa00);
+    border-radius: 0 2px 2px 0;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+
+/* Pause button text */
+.btn-pause {
+    white-space: nowrap;
+}
+
+/* Smooth show/hide transitions for screens */
+.screen-transition {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Scrollbar styling (if needed in menus) */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #111;
+}
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ============================================================
+   15. RESPONSIVE DESIGN
+   ============================================================ */
+
+/* Tablets and smaller desktops */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+    }
+
+    .game-subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+    }
+
+    .instructions-panel {
+        padding: 18px 20px;
+    }
+
+    #raceTrack {
+        width: 360px;
+        box-shadow:
+            -40px 0 0 0 #2d5a1e,
+            40px 0 0 0 #2d5a1e,
+            -80px 0 0 0 #245017,
+            80px 0 0 0 #245017;
+    }
+
+    #gameHud {
+        gap: 14px;
+        padding: 8px 12px;
+    }
+
+    .hud-value {
+        font-size: 0.9rem;
+    }
+
+    .hud-label {
+        font-size: 0.5rem;
+    }
+
+    .start-btn {
+        padding: 14px 44px;
+        font-size: 1.1rem;
+    }
+
+    .pause-text {
+        font-size: 2.5rem;
+        letter-spacing: 6px;
+    }
+
+    .countdown-number {
+        font-size: 6rem;
+    }
+
+    .game-over-panel {
+        padding: 30px 24px;
+    }
+
+    .result-message {
+        font-size: 1.6rem;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 1.6rem;
+        letter-spacing: 1px;
+    }
+
+    .game-subtitle {
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .instructions-panel {
+        padding: 14px 16px;
+        border-radius: 12px;
+    }
+
+    .instructions-panel h3 {
+        font-size: 0.8rem;
+    }
+
+    .controls-list li {
+        font-size: 0.82rem;
+    }
+
+    .key-cap {
+        min-width: 30px;
+        height: 28px;
+        font-size: 0.6rem;
+        padding: 2px 6px;
+    }
+
+    .difficulty-options label {
+        padding: 8px 16px;
+        font-size: 0.7rem;
+    }
+
+    .start-btn {
+        padding: 12px 36px;
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    #raceTrack {
+        width: 280px;
+        box-shadow:
+            -30px 0 0 0 #2d5a1e,
+            30px 0 0 0 #2d5a1e,
+            -60px 0 0 0 #245017,
+            60px 0 0 0 #245017;
+    }
+
+    .car {
+        width: 32px;
+        height: 64px;
+    }
+
+    .obstacle {
+        width: 32px;
+        height: 64px;
+    }
+
+    #gameHud {
+        gap: 8px;
+        padding: 6px 8px;
+    }
+
+    .hud-value {
+        font-size: 0.75rem;
+    }
+
+    .hud-label {
+        font-size: 0.45rem;
+        letter-spacing: 1px;
+    }
+
+    .btn {
+        padding: 10px 24px;
+        font-size: 0.75rem;
+        /* Touch-friendly minimum height */
+        min-height: 44px;
+    }
+
+    .btn-pause {
+        padding: 8px 14px;
+        font-size: 0.65rem;
+        min-height: 36px;
+    }
+
+    .pause-text {
+        font-size: 2rem;
+        letter-spacing: 4px;
+    }
+
+    .countdown-number {
+        font-size: 5rem;
+    }
+
+    .game-over-panel {
+        padding: 24px 18px;
+        border-radius: 16px;
+    }
+
+    .result-message {
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+    }
+
+    .final-scores {
+        font-size: 0.85rem;
+    }
+
+    .final-scores .score-value {
+        font-size: 0.95rem;
+    }
+
+    #gameContainer {
+        padding-top: 50px;
+    }
+
+    #raceProgressBar {
+        height: 3px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    .game-title {
+        font-size: 1.3rem;
+    }
+
+    #raceTrack {
+        width: 240px;
+    }
+
+    .car, .obstacle {
+        width: 28px;
+        height: 56px;
+    }
+}
+
+/* ============================================================
+   16. TOUCH CONTROLS (Mobile overlay buttons)
+   ============================================================ */
+.touch-controls {
+    display: none; /* Only show on touch devices */
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 600;
+    gap: 8px;
+}
+
+.touch-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: background 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.touch-btn:active {
+    background: rgba(0, 255, 255, 0.25);
+    border-color: #0ff;
+}
+
+/* Show touch controls on touch-capable devices */
+@media (hover: none) and (pointer: coarse) {
+    .touch-controls {
+        display: flex;
+    }
+}
+
+/* ============================================================
+   17. ON-SCREEN SPEED CONTROLS (Accelerate & Brake)
+   ============================================================ */
+.speed-controls {
+    position: fixed;
+    bottom: 20px;
+    right: 24px;
+    z-index: 600;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.control-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 96px;
+    min-height: 64px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(15, 18, 28, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    cursor: pointer;
+    outline: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.control-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.accelerate-btn {
+    border: 2px solid rgba(57, 255, 20, 0.65);
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.25);
+}
+
+.accelerate-btn:hover {
+    background: rgba(57, 255, 20, 0.15);
+    box-shadow: 0 0 18px rgba(57, 255, 20, 0.45);
+}
+
+.accelerate-btn.active,
+.accelerate-btn:active {
+    transform: scale(0.95);
+    background: rgba(57, 255, 20, 0.3);
+    border-color: #39ff14;
+    box-shadow: 0 0 22px rgba(57, 255, 20, 0.65);
+}
+
+.brake-btn {
+    border: 2px solid rgba(255, 68, 68, 0.65);
+    box-shadow: 0 0 12px rgba(255, 68, 68, 0.25);
+}
+
+.brake-btn:hover {
+    background: rgba(255, 68, 68, 0.15);
+    box-shadow: 0 0 18px rgba(255, 68, 68, 0.45);
+}
+
+.brake-btn.active,
+.brake-btn:active {
+    transform: scale(0.95);
+    background: rgba(255, 68, 68, 0.3);
+    border-color: #ff4444;
+    box-shadow: 0 0 22px rgba(255, 68, 68, 0.65);
+}
+
+@media (max-width: 480px) {
+    .speed-controls {
+        bottom: 14px;
+        right: 12px;
+        gap: 8px;
+    }
+
+    .control-btn {
+        min-width: 78px;
+        min-height: 54px;
+        padding: 8px 12px;
+        font-size: 0.6rem;
+    }
+}
+
+/* ============================================================
+   18. FINISH LINE & RACE PROGRESS HUD EXTRAS
+   ============================================================ */
+.hud-subvalue {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    white-space: nowrap;
+}
+
+.player-progress {
+    color: #0ff;
+}
+
+.computer-progress {
+    color: #ff7777;
+}
+
+.hud-value.cpu-speed {
+    color: #ffaa00;
+    text-shadow: 0 0 8px rgba(255, 170, 0, 0.5);
+}
+
+.finish-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 28px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image:
+        linear-gradient(45deg, #111 25%, transparent 25%),
+        linear-gradient(-45deg, #111 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #111 75%),
+        linear-gradient(-45deg, transparent 75%, #111 75%);
+    background-color: #fff;
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    border-top: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.45);
+    pointer-events: none;
+}
+
+.finish-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #fff;
+    background: rgba(10, 10, 15, 0.9);
+    padding: 2px 12px;
+    border-radius: 6px;
+    border: 1px solid #ffaa00;
+    text-shadow: 0 0 8px rgba(255, 170, 0, 0.7);
+}

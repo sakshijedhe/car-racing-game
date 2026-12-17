@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Player vs Computer 2D Car Racing Game – A browser-based racing game built with HTML, CSS, and JavaScript.">
+    <meta name="author" content="Sushmita Singh">
+    <title>Car Racing Game | Sushmita Singh</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =============================================
+         1. START SCREEN
+         The landing page users see before the race.
+         Contains game info, instructions, difficulty
+         selector, and the start button.
+         ============================================= -->
+    <section id="startScreen" class="screen">
+
+        <!-- Game Title & Subtitle -->
+        <header class="game-header">
+            <h1 class="game-title">🏎️ Car Racing Game</h1>
+            <p class="game-subtitle">Player vs Computer</p>
+        </header>
+
+        <!-- Instructions Panel – Keyboard Controls -->
+        <div class="instructions-panel">
+            <h3>🎮 How to Play</h3>
+            <ul class="controls-list">
+                <li><span class="key-cap">↑</span> Accelerate</li>
+                <li><span class="key-cap">↓</span> Brake</li>
+                <li><span class="key-cap">←</span> Steer Left</li>
+                <li><span class="key-cap">→</span> Steer Right</li>
+                <li><span class="key-cap">Space</span> Pause / Resume</li>
+            </ul>
+        </div>
+
+        <!-- Difficulty Selector -->
+        <div class="difficulty-selector">
+            <h3>Select Difficulty</h3>
+            <div class="difficulty-options">
+                <input type="radio" name="difficulty" id="diffEasy" value="easy">
+                <label for="diffEasy">Easy</label>
+
+                <input type="radio" name="difficulty" id="diffMedium" value="medium" checked>
+                <label for="diffMedium">Medium</label>
+
+                <input type="radio" name="difficulty" id="diffHard" value="hard">
+                <label for="diffHard">Hard</label>
+            </div>
+        </div>
+
+        <!-- Start Race Button -->
+        <button id="startBtn" class="btn start-btn">🏁 START RACE</button>
+
+        <!-- Student Information -->
+        <div class="student-info">
+            <p><strong>Student:</strong> <span>Sushmita Singh</span></p>
+            <p><strong>Enrollment:</strong> <span>0818CS241332</span></p>
+        </div>
+    </section>
+
+
+    <!-- =============================================
+         2. GAME SCREEN
+         The main gameplay area. Hidden by default;
+         shown after the countdown finishes.
+         ============================================= -->
+    <section id="gameScreen" class="screen hidden">
+
+        <!-- Race Progress Bar & Completion Percentages -->
+        <div id="progressContainer" class="progress-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <!-- Scoreboard / HUD -->
+        <div id="gameHud" class="scoreboard">
+            <div class="hud-item">
+                <span class="hud-label">Player</span>
+                <span id="playerScore" class="hud-value player-score">0</span>
+                <span id="playerProgress" class="hud-subvalue player-progress">Player: 0% completed</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Computer</span>
+                <span id="computerScore" class="hud-value computer-score">0</span>
+                <span id="computerProgress" class="hud-subvalue computer-progress">Computer: 0% completed</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Time</span>
+                <span id="timer" class="hud-value timer">01:30</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Player Speed</span>
+                <span id="speedDisplay" class="hud-value speed">0 km/h</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">CPU Speed</span>
+                <span id="computerSpeedDisplay" class="hud-value cpu-speed">0 km/h</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">High Score</span>
+                <span id="highScore" class="hud-value high-score">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Difficulty</span>
+                <span id="difficultyLabel" class="hud-value">Medium</span>
+            </div>
+            <div class="hud-buttons">
+                <button id="pauseBtn" class="btn btn-pause">⏸ Pause</button>
+                <button id="restartBtn" class="btn btn-restart">🔄 Restart</button>
+                <button id="resetBtn" class="btn btn-reset">⏹ Reset</button>
+            </div>
+        </div>
+
+        <!-- Racing Track Container -->
+        <div id="gameContainer">
+            <div id="raceTrack" class="race-track">
+
+                <!-- Road with Lane Markings -->
+                <div id="road" class="road">
+                    <div class="lane-marking"></div>
+                    <div class="lane-marking"></div>
+                </div>
+
+                <!-- Checkered Finish Line (appears near end of race) -->
+                <div id="finishLine" class="finish-line hidden">
+                    <span class="finish-label">FINISH</span>
+                </div>
+
+                <!-- Player Car (CSS-drawn) -->
+                <div id="playerCar" class="car player-car">
+                    <div class="car-body"></div>
+                    <div class="rear-lights">
+                        <span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- Computer Car (CSS-drawn) -->
+                <div id="computerCar" class="car computer-car">
+                    <div class="car-body"></div>
+                    <div class="rear-lights">
+                        <span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- Obstacles Container (populated dynamically by JS) -->
+                <div id="obstacles"></div>
+            </div>
+        </div>
+
+        <!-- On-screen Speed Controls (Accelerate & Brake) -->
+        <div id="speedControls" class="speed-controls">
+            <button type="button" id="brakeBtn" class="control-btn brake-btn" aria-label="Brake">
+                <span class="control-icon">▼</span>
+                <span class="control-label">Brake</span>
+            </button>
+            <button type="button" id="accelerateBtn" class="control-btn accelerate-btn" aria-label="Accelerate">
+                <span class="control-icon">▲</span>
+                <span class="control-label">Accelerate</span>
+            </button>
+        </div>
+    </section>
+
+
+    <!-- =============================================
+         3. GAME OVER SCREEN
+         Displayed when the race ends. Shows results,
+         scores, winner, and navigation options.
+         ============================================= -->
+    <section id="gameOverScreen" class="screen hidden">
+        <div class="game-over-panel">
+            <h2 class="game-over-title">🏁 Race Over!</h2>
+
+            <!-- Result Message (e.g. "YOU WIN!" or "CRASHED!") -->
+            <p id="resultMessage" class="result-message"></p>
+
+            <!-- Final Scores Breakdown -->
+            <div id="finalScores" class="final-scores"></div>
+
+            <!-- Winner Announcement -->
+            <p id="winnerAnnouncement" class="winner-announcement"></p>
+
+            <!-- Post-Game Buttons -->
+            <div class="game-over-buttons">
+                <button id="playAgainBtn" class="btn btn-play-again">🔁 Play Again</button>
+                <button id="backToMenuBtn" class="btn btn-menu">🏠 Back to Menu</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =============================================
+         4. COUNTDOWN OVERLAY
+         Shows a 3-2-1-GO animation before the race
+         begins. Hidden by default.
+         ============================================= -->
+    <div id="countdown" class="overlay hidden">
+        <span id="countdownText" class="countdown-number"></span>
+    </div>
+
+
+    <!-- =============================================
+         5. PAUSE OVERLAY
+         Shown when the player pauses the game.
+         Hidden by default.
+         ============================================= -->
+    <div id="pauseOverlay" class="overlay hidden">
+        <span class="pause-text">PAUSED</span>
+        <span class="pause-hint">Press Space or click Pause to resume</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
