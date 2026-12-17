@@ -8,8 +8,8 @@ A **2D arcade-style car racing game** where a human player races against a compu
 
 | Field             | Detail                                  |
 |-------------------|-----------------------------------------|
-| **Student Name**  | Sushmita Singh                          |
-| **Enrollment No.**| 0818CS241332                            |
+| **Student Name**  | Sakshi Jedhe                         |
+| **Enrollment No.**| 0818CS241291                           |
 | **Project Title** | Player vs Computer – Car Racing Game    |
 | **Technologies**  | HTML5, CSS3, Vanilla JavaScript         |
 
@@ -122,4 +122,4 @@ This project is created for **educational purposes** as part of a college practi
 
 ---
 
-*Made with ❤️ by Sushmita Singh*
+*Made with ❤️ by Sakshi Jedhe*
